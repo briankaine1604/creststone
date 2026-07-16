@@ -86,17 +86,19 @@ export default function ChatPanel({
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSend()}
           placeholder={placeholder}
-          className={`flex-1 bg-transparent px-4 py-3 text-sm outline-none ${
+          className={`flex-1 px-4 py-4 text-sm outline-none ${
             isDark
-              ? "text-ivory placeholder:text-ivory/30"
-              : "text-charcoal placeholder:text-charcoal/30"
+              ? "bg-ivory/[0.04] text-ivory placeholder:text-ivory/40 focus:bg-ivory/[0.07]"
+              : "bg-charcoal/[0.03] text-charcoal placeholder:text-charcoal/45 focus:bg-charcoal/[0.05]"
           }`}
         />
         <button
           onClick={handleSend}
           disabled={loading || !input.trim()}
-          className={`px-4 text-xs uppercase tracking-[0.1em] disabled:opacity-30 ${
-            isDark ? "text-gold-light" : "text-gold-deep"
+          className={`px-5 text-xs uppercase tracking-[0.1em] font-medium disabled:opacity-30 transition-colors ${
+            isDark
+              ? "bg-gold-light/20 text-gold-light hover:bg-gold-light/30"
+              : "bg-gold-deep/10 text-gold-deep hover:bg-gold-deep/20"
           }`}
         >
           Send
